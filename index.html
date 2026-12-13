@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copinha Interna — Chaveamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:ital,wght@0,700;1,700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Vídeo de fundo em loop com bastante blur vindo da pasta icone -->
+  <video class="video-fundo" autoplay loop muted playsinline aria-hidden="true">
+    <source src="icone/rathod5007_pindown.io_1797141665.mp4" type="video/mp4">
+  </video>
+  <div class="video-pelicula" aria-hidden="true"></div>
+
+  <!-- Luz sutil que segue o cursor apenas no background -->
+  <div class="cursor-luz" id="cursorLuz" aria-hidden="true"></div>
+
+  <header class="topo" id="topoHeader">
+    <div class="topo-luz-cursor" id="topoLuzCursor" aria-hidden="true"></div>
+    <div class="container topo-conteudo-coluna">
+      <!-- Todos os brasões lado a lado, centralizados no meio do cabeçalho -->
+      <nav class="barra-brasoes-centro" aria-label="Brasões das equipes">
+        <img
+          class="brasao-barra"
+          src="icone/cie].webp"
+          alt="Brasão @CIE"
+          title="@CIE — Centro de Inteligência do Exército"
+          data-fallbacks="icone/cie.webp,icone/cie]_3.webp"
+          onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+        >
+        <img
+          class="brasao-barra"
+          src="icone/bfesp.webp"
+          alt="Brasão @BFE"
+          title="@BFE — Batalhão de Forças Especiais"
+          data-fallbacks="icone/bfesp_3.webp,icone/bfesp.png"
+          onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+        >
+        <img
+          class="brasao-barra"
+          src="icone/bpe.webp"
+          alt="Brasão @BPE"
+          title="@BPE — Batalhão de Polícia do Exército"
+          data-fallbacks="icone/bpe_2.webp,icone/bpe.png"
+          onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+        >
+        <img
+          class="brasao-barra"
+          src="icone/cigs].webp"
+          alt="Brasão @CIGS"
+          title="@CIGS — Centro de Instrução de Guerra na Selva"
+          data-fallbacks="icone/cigs]_2.webp,icone/cigs.webp,icone/cigs.png"
+          onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+        >
+        <img
+          class="brasao-barra"
+          src="icone/bac.webp"
+          alt="Brasão @BAC"
+          title="@BAC — Batalhão de Ações de Comandos"
+          data-fallbacks="icone/bac_2.webp,icone/bac.png"
+          onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+        >
+        <img
+          class="brasao-barra"
+          src="icone/bip.webp"
+          alt="Brasão @BIP"
+          title="@BIP — Brigada de Infantaria Paraquedista"
+          data-fallbacks="icone/bip_2.webp,icone/bip.png"
+          onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+        >
+        <img
+          class="brasao-barra"
+          src="icone/capela.webp"
+          alt="Brasão @CM"
+          title="@CM — Capelania Militar"
+          data-fallbacks="icone/capela_2.webp,icone/cm.webp,icone/capela.png"
+          onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+        >
+        <img
+          class="brasao-barra"
+          src="icone/bicaat.webp"
+          alt="Brasão @BI-CAAT"
+          title="@BI-CAAT — Batalhão de Infantaria da Caatinga"
+          data-fallbacks="icone/bicaat_2.webp,icone/bicaat.png"
+          onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+        >
+      </nav>
+
+      <!-- Título principal e subtítulo amplos centralizados abaixo dos brasões -->
+      <div class="destaque-cabecalho-centro">
+        <img
+          class="brasao-principal-destaque"
+          src="icone/brasaoprincipal.webp"
+          alt="Brasão Principal"
+          onerror="this.style.display='none';"
+        >
+        <div class="textos-cabecalho-centro">
+          <h1 class="titulo-principal-chroma">COPINHA INTERNA</h1>
+          <div class="subtitulo-atravessado-wrap">
+            <p class="subtitulo-principal-linha">CHAVEAMENTO • FASE ELIMINATÓRIA</p>
+          </div>
+        </div>
+        <span class="selo selo-flutuante">TORNEIO OFICIAL</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="bracket-wrapper" id="bracketWrapper">
+      <!-- SVG com gradiente dourado animado em loop + linhas calculadas automaticamente -->
+      <svg class="linhas-chaveamento" id="linhasSvg" aria-hidden="true"></svg>
+
+      <div class="bracket">
+        <!-- COLUNA 1: QUARTAS DE FINAL -->
+        <div class="coluna col-quartas">
+          <div class="titulo-fase fase-quartas">
+            <h2 class="titulo-quartas-chroma">QUARTAS DE FINAL</h2>
+            <span class="subtitulo-quartas-linha">CONFRONTOS INICIAIS</span>
+          </div>
+
+          <article class="card-jogo borda-cinza-reluzente" id="jogo1">
+            <div class="card-topo">
+              <span class="ponto-cor"></span>
+              <span class="jogo-tag">JOGO 1</span>
+            </div>
+            <div class="card-corpo">
+              <div class="time slot-time">
+                <span class="bloco-sigla">
+                  <span class="sigla cromatico estilo-cie">@CIE</span>
+                  <img
+                    class="brasao-sigla"
+                    src="icone/cie].webp"
+                    alt="Brasão @CIE"
+                    data-fallbacks="icone/cie.webp,icone/cie]_3.webp"
+                    onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+                  >
+                </span>
+                <span class="separador">|</span>
+                <span class="nome-equipe texto-branco-condensado cromatico estilo-cie">Centro de Inteligência do Exército</span>
+              </div>
+              <div class="divisor-vs"><span class="vs-vibrante">VS</span></div>
+              <div class="time slot-time">
+                <span class="bloco-sigla">
+                  <span class="sigla cromatico estilo-bfe">@BFE</span>
+                  <img
+                    class="brasao-sigla"
+                    src="icone/bfesp.webp"
+                    alt="Brasão @BFE"
+                    data-fallbacks="icone/bfesp_3.webp,icone/bfesp.png"
+                    onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+                  >
+                </span>
+                <span class="separador">|</span>
+                <span class="nome-equipe texto-branco-condensado cromatico estilo-bfe">Batalhão de Forças Especiais</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card-jogo borda-azul" id="jogo2">
+            <div class="card-topo">
+              <span class="ponto-cor"></span>
+              <span class="jogo-tag">JOGO 2</span>
+            </div>
+            <div class="card-corpo">
+              <div class="time slot-time eliminado-time">
+                <span class="sigla eliminado-texto">@REC-MEC</span>
+                <span class="separador eliminado-texto">|</span>
+                <span class="nome-equipe eliminado-texto">Regimento de Cavalaria Mecanizado</span>
+              </div>
+              <div class="divisor-vs"><span class="vs-vibrante">VS</span></div>
+              <div class="time slot-time">
+                <span class="bloco-sigla">
+                  <span class="sigla cromatico estilo-bpe">@BPE</span>
+                  <img
+                    class="brasao-sigla"
+                    src="icone/bpe.webp"
+                    alt="Brasão @BPE"
+                    data-fallbacks="icone/bpe_2.webp,icone/bpe.png"
+                    onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+                  >
+                </span>
+                <span class="separador">|</span>
+                <span class="nome-equipe texto-branco-condensado cromatico estilo-bpe">Batalhão de Polícia do Exército</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card-jogo borda-verde-reluzente" id="jogo3">
+            <div class="card-topo">
+              <span class="ponto-cor"></span>
+              <span class="jogo-tag">JOGO 3</span>
+            </div>
+            <div class="card-corpo">
+              <div class="time slot-time eliminado-time">
+                <span class="sigla eliminado-texto">@CYBER</span>
+                <span class="separador eliminado-texto">|</span>
+                <span class="nome-equipe eliminado-texto">Comando de Defesa Cibernética</span>
+              </div>
+              <div class="divisor-vs"><span class="vs-vibrante">VS</span></div>
+              <div class="time slot-time">
+                <span class="bloco-sigla">
+                  <span class="sigla cromatico estilo-cigs">@CIGS</span>
+                  <img
+                    class="brasao-sigla"
+                    src="icone/cigs].webp"
+                    alt="Brasão @CIGS"
+                    data-fallbacks="icone/cigs]_2.webp,icone/cigs.webp,icone/cigs.png"
+                    onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+                  >
+                </span>
+                <span class="separador">|</span>
+                <span class="nome-equipe texto-branco-condensado cromatico estilo-cigs">Centro de Instrução de Guerra na Selva</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card-jogo borda-preto-completo" id="jogo4">
+            <div class="card-topo">
+              <span class="ponto-cor"></span>
+              <span class="jogo-tag">JOGO 4</span>
+            </div>
+            <div class="card-corpo">
+              <div class="time slot-time">
+                <span class="bloco-sigla">
+                  <span class="sigla cromatico estilo-bac">@BAC</span>
+                  <img
+                    class="brasao-sigla"
+                    src="icone/bac.webp"
+                    alt="Brasão @BAC"
+                    data-fallbacks="icone/bac_2.webp,icone/bac.png"
+                    onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+                  >
+                </span>
+                <span class="separador">|</span>
+                <span class="nome-equipe texto-branco-condensado cromatico estilo-bac">Batalhão de Ações de Comandos</span>
+              </div>
+              <div class="divisor-vs"><span class="vs-vibrante">VS</span></div>
+              <div class="time slot-time">
+                <span class="bloco-sigla">
+                  <span class="sigla cromatico estilo-bip">@BIP</span>
+                  <img
+                    class="brasao-sigla"
+                    src="icone/bip.webp"
+                    alt="Brasão @BIP"
+                    data-fallbacks="icone/bip_2.webp,icone/bip.png"
+                    onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+                  >
+                </span>
+                <span class="separador">|</span>
+                <span class="nome-equipe texto-branco-condensado cromatico estilo-bip">Brigada de Infantaria Paraquedista</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card-jogo borda-branco" id="jogo5">
+            <div class="card-topo">
+              <span class="ponto-cor"></span>
+              <span class="jogo-tag">JOGO 5</span>
+            </div>
+            <div class="card-corpo">
+              <div class="time slot-time">
+                <span class="bloco-sigla">
+                  <span class="sigla cromatico estilo-cm">@CM</span>
+                  <img
+                    class="brasao-sigla"
+                    src="icone/capela.webp"
+                    alt="Brasão @CM"
+                    data-fallbacks="icone/capela_2.webp,icone/cm.webp,icone/capela.png"
+                    onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+                  >
+                </span>
+                <span class="separador">|</span>
+                <span class="nome-equipe texto-branco-condensado cromatico estilo-cm">Capelania Militar</span>
+              </div>
+              <div class="divisor-vs"><span class="vs-vibrante">VS</span></div>
+              <div class="time slot-time">
+                <span class="bloco-sigla">
+                  <span class="sigla cromatico estilo-bi-caat">@BI-CAAT</span>
+                  <img
+                    class="brasao-sigla"
+                    src="icone/bicaat.webp"
+                    alt="Brasão @BI-CAAT"
+                    data-fallbacks="icone/bicaat_2.webp,icone/bicaat.png"
+                    onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"
+                  >
+                </span>
+                <span class="separador">|</span>
+                <span class="nome-equipe texto-branco-condensado cromatico estilo-bi-caat">Batalhão de Infantaria da Caatinga</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- COLUNA 2: SEMIFINAL 1 E CONFRONTO -->
+        <div class="coluna col-meio">
+          <div class="bloco-fase" id="blocoSemi1">
+            <div class="titulo-fase">
+              <h2 class="titulo-roxo-pulso">SEMIFINAL 1</h2>
+            </div>
+            <article class="card-jogo borda-roxo" id="semi1">
+              <div class="card-topo">
+                <span class="ponto-cor"></span>
+                <span class="jogo-tag">MATA-MATA</span>
+              </div>
+              <div class="card-corpo">
+                <div class="time slot-time">
+                  <span class="nome-equipe texto-branco-condensado">Vencedor Jogo 1</span>
+                </div>
+                <div class="divisor-vs"><span class="vs-vibrante">VS</span></div>
+                <div class="time slot-time">
+                  <span class="nome-equipe texto-branco-condensado">Vencedor Jogo 2</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="bloco-fase" id="blocoConfronto">
+            <div class="titulo-fase">
+              <h2 class="titulo-roxo-pulso">CONFRONTO</h2>
+            </div>
+            <article class="card-jogo borda-roxo" id="confronto">
+              <div class="card-topo">
+                <span class="ponto-cor"></span>
+                <span class="jogo-tag">REPESCAGEM</span>
+              </div>
+              <div class="card-corpo">
+                <div class="time slot-time">
+                  <span class="nome-equipe texto-branco-condensado">VENCEDOR JOGO 3</span>
+                  <small class="parenteses-info">
+                    <span class="texto-branco-condensado">(</span><span class="sigla eliminado-texto">CYBER</span><span class="texto-branco-condensado"> x </span><span class="bloco-sigla"><span class="sigla cromatico estilo-cigs">CIGS</span><img class="brasao-sigla brasao-mini" src="icone/cigs].webp" alt="Brasão CIGS" data-fallbacks="icone/cigs]_2.webp,icone/cigs.webp,icone/cigs.png" onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"></span><span class="texto-branco-condensado">)</span>
+                  </small>
+                </div>
+                <div class="divisor-vs"><span class="vs-vibrante">VS</span></div>
+                <div class="time slot-time">
+                  <span class="nome-equipe texto-branco-condensado">VENCEDOR JOGO 4</span>
+                  <small class="parenteses-info">
+                    <span class="texto-branco-condensado">(</span><span class="bloco-sigla"><span class="sigla cromatico estilo-bac">BAC</span><img class="brasao-sigla brasao-mini" src="icone/bac.webp" alt="Brasão BAC" data-fallbacks="icone/bac_2.webp,icone/bac.png" onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"></span><span class="texto-branco-condensado"> x </span><span class="bloco-sigla"><span class="sigla cromatico estilo-bip">BIP</span><img class="brasao-sigla brasao-mini" src="icone/bip.webp" alt="Brasão BIP" data-fallbacks="icone/bip_2.webp,icone/bip.png" onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"></span><span class="texto-branco-condensado">)</span>
+                  </small>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- COLUNA 3: SEMIFINAL 2 -->
+        <div class="coluna col-semi2">
+          <div class="bloco-fase" id="blocoSemi2">
+            <div class="titulo-fase">
+              <h2 class="titulo-roxo-pulso">SEMIFINAL 2</h2>
+            </div>
+            <article class="card-jogo borda-roxo" id="semi2">
+              <div class="card-topo">
+                <span class="ponto-cor"></span>
+                <span class="jogo-tag">MATA-MATA</span>
+              </div>
+              <div class="card-corpo">
+                <div class="time slot-time">
+                  <span class="nome-equipe texto-branco-condensado">Vencedor Confronto</span>
+                </div>
+                <div class="divisor-vs"><span class="vs-vibrante">VS</span></div>
+                <div class="time slot-time">
+                  <span class="nome-equipe texto-branco-condensado">Vencedor Jogo 5</span>
+                  <small class="parenteses-info">
+                    <span class="texto-branco-condensado">(</span><span class="bloco-sigla"><span class="sigla cromatico estilo-cm">@CM</span><img class="brasao-sigla brasao-mini" src="icone/capela.webp" alt="Brasão @CM" data-fallbacks="icone/capela_2.webp,icone/cm.webp,icone/capela.png" onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"></span><span class="texto-branco-condensado"> / </span><span class="bloco-sigla"><span class="sigla cromatico estilo-bi-caat">@BI-CAAT</span><img class="brasao-sigla brasao-mini" src="icone/bicaat.webp" alt="Brasão @BI-CAAT" data-fallbacks="icone/bicaat_2.webp,icone/bicaat.png" onerror="if(this.dataset.fallbacks){const list=this.dataset.fallbacks.split(',');this.src=list.shift();this.dataset.fallbacks=list.join(',');}else{this.style.display='none';}"></span><span class="texto-branco-condensado">)</span>
+                  </small>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- COLUNA 4: BARRA MINIMIZADA DE CRÉDITOS + GRANDE FINAL -->
+        <div class="coluna col-final">
+          <div class="creditos-minimizado-box" id="boxCreditos">
+            <button
+              type="button"
+              class="creditos-gatilho"
+              id="btnCreditos"
+              aria-expanded="false"
+              aria-controls="painelCreditos"
+            >
+              <span class="creditos-ponto"></span>
+              <span class="creditos-titulo-barra">CRÉDITOS</span>
+              <span class="creditos-icone-seta" id="setaCreditos" aria-hidden="true">▾</span>
+            </button>
+
+            <div class="creditos-painel" id="painelCreditos" hidden>
+              <div class="creditos-quadrante">
+                <p class="creditos-texto-grande">Dinâmica e Site feito por: Stock_Samuel</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bloco-fase" id="blocoFinal">
+            <div class="titulo-fase titulo-final-destaque">
+              <div class="final-header-flex">
+                <h2 class="titulo-final-holofote">GRANDE FINAL</h2>
+                <svg class="trofeu-final-chroma" viewBox="0 0 24 24" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="gradTrofeuFinal" x1="0%" y1="0%" x2="200%" y2="0%" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#b45309" />
+                      <stop offset="25%" stop-color="#facc15" />
+                      <stop offset="50%" stop-color="#fef9c3" />
+                      <stop offset="75%" stop-color="#eab308" />
+                      <stop offset="100%" stop-color="#b45309" />
+                      <animateTransform
+                        attributeName="gradientTransform"
+                        type="translate"
+                        from="0 0"
+                        to="24 0"
+                        dur="2.4s"
+                        repeatCount="indefinite" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    fill="url(#gradTrofeuFinal)"
+                    d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"
+                  />
+                </svg>
+              </div>
+            </div>
+            <article class="card-jogo borda-ouro card-final-gigante" id="grandeFinal">
+              <div class="card-topo">
+                <span class="ponto-cor"></span>
+                <span class="jogo-tag">DECISÃO DO TÍTULO</span>
+              </div>
+              <div class="card-corpo">
+                <div class="time slot-time">
+                  <span class="nome-equipe texto-branco-condensado">Vencedor Semifinal 1</span>
+                </div>
+                <div class="divisor-vs"><span class="vs-vibrante">VS</span></div>
+                <div class="time slot-time">
+                  <span class="nome-equipe texto-branco-condensado">Vencedor Semifinal 2</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>COPINHA INTERNA — TODOS OS DIREITOS RESERVADOS</span>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Luz sutil global seguindo o cursor sem travar ao sair/entrar rápido
+    const luz = document.getElementById("cursorLuz");
+    let alvoX = -500;
+    let alvoY = -500;
+    let atualX = -500;
+    let atualY = -500;
+    let cursorVisivel = false;
+
+    const atualizarPosicaoCursor = (e) => {
+      alvoX = e.clientX;
+      alvoY = e.clientY;
+      if (!cursorVisivel) {
+        atualX = alvoX;
+        atualY = alvoY;
+        cursorVisivel = true;
+        luz.style.opacity = "1";
+      }
+    };
+
+    window.addEventListener("mousemove", atualizarPosicaoCursor, { passive: true });
+    window.addEventListener("pointermove", atualizarPosicaoCursor, { passive: true });
+
+    document.documentElement.addEventListener("mouseleave", () => {
+      cursorVisivel = false;
+      luz.style.opacity = "0";
+    });
+
+    function animarLuzGlobal() {
+      if (cursorVisivel) {
+        atualX += (alvoX - atualX) * 0.28;
+        atualY += (alvoY - atualY) * 0.28;
+        luz.style.transform = `translate3d(${atualX}px, ${atualY}px, 0)`;
+      }
+      requestAnimationFrame(animarLuzGlobal);
+    }
+    requestAnimationFrame(animarLuzGlobal);
+
+    // 1a. Luz branca seguindo o cursor na área do cabeçalho onde ficam os brasões e o título
+    const topoHeader = document.getElementById("topoHeader");
+    const topoLuz = document.getElementById("topoLuzCursor");
+    if (topoHeader && topoLuz) {
+      topoHeader.addEventListener("mousemove", (e) => {
+        const rect = topoHeader.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        topoLuz.style.left = `${x}px`;
+        topoLuz.style.top = `${y}px`;
+        topoLuz.style.opacity = "1";
+      }, { passive: true });
+
+      topoHeader.addEventListener("mouseleave", () => {
+        topoLuz.style.opacity = "0";
+      });
+    }
+
+    // 1b. Luz interna no fundo de cada quadrante acompanhando o cursor sem sobrepor fontes
+    document.querySelectorAll(".card-jogo").forEach((card) => {
+      const moverNoCard = (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty("--mx", `${x}px`);
+        card.style.setProperty("--my", `${y}px`);
+        card.classList.add("luz-ativa");
+      };
+
+      card.addEventListener("mousemove", moverNoCard, { passive: true });
+      card.addEventListener("pointermove", moverNoCard, { passive: true });
+
+      card.addEventListener("mouseleave", () => {
+        card.classList.remove("luz-ativa");
+      });
+    });
+
+    // 1c. Barra minimizada de créditos acima da Grande Final
+    const btnCreditos = document.getElementById("btnCreditos");
+    const painelCreditos = document.getElementById("painelCreditos");
+    const setaCreditos = document.getElementById("setaCreditos");
+
+    if (btnCreditos && painelCreditos) {
+      btnCreditos.addEventListener("click", () => {
+        const aberto = btnCreditos.getAttribute("aria-expanded") === "true";
+        const proximoEstado = !aberto;
+        btnCreditos.setAttribute("aria-expanded", String(proximoEstado));
+        painelCreditos.hidden = !proximoEstado;
+        if (setaCreditos) {
+          setaCreditos.textContent = proximoEstado ? "▴" : "▾";
+        }
+        requestAnimationFrame(atualizarChaveamento);
+      });
+    }
+
+    // 2. Alinhamento vertical e linhas conectoras douradas com animação cromática em loop
+    function atualizarChaveamento() {
+      const wrapper = document.getElementById("bracketWrapper");
+      const svg = document.getElementById("linhasSvg");
+
+      if (window.innerWidth <= 1220) {
+        svg.innerHTML = "";
+        ["blocoSemi1", "blocoConfronto", "blocoSemi2", "blocoFinal"].forEach((id) => {
+          document.getElementById(id).style.marginTop = "0px";
+        });
+        return;
+      }
+
+      const wRect = wrapper.getBoundingClientRect();
+
+      const pos = (id) => {
+        const r = document.getElementById(id).getBoundingClientRect();
+        return {
+          left: r.left - wRect.left,
+          right: r.right - wRect.left,
+          top: r.top - wRect.top,
+          bottom: r.bottom - wRect.top,
+          midY: r.top - wRect.top + r.height / 2,
+          height: r.height
+        };
+      };
+
+      const j1 = pos("jogo1");
+      const j2 = pos("jogo2");
+      const j3 = pos("jogo3");
+      const j4 = pos("jogo4");
+      const j5 = pos("jogo5");
+
+      const alinharBloco = (blocoId, cardId, alvoY) => {
+        const bloco = document.getElementById(blocoId);
+        bloco.style.marginTop = "0px";
+        const bRect = bloco.getBoundingClientRect();
+        const cRect = document.getElementById(cardId).getBoundingClientRect();
+        const offsetCardNoBloco = cRect.top - bRect.top + cRect.height / 2;
+        const atualTop = bRect.top - wRect.top;
+        const novoMargin = Math.max(0, alvoY - atualTop - offsetCardNoBloco);
+        bloco.style.marginTop = `${novoMargin}px`;
+      };
+
+      alinharBloco("blocoSemi1", "semi1", (j1.midY + j2.midY) / 2);
+      alinharBloco("blocoConfronto", "confronto", (j3.midY + j4.midY) / 2);
+
+      const conf = pos("confronto");
+      alinharBloco("blocoSemi2", "semi2", (conf.midY + j5.midY) / 2);
+
+      const s1 = pos("semi1");
+      const s2 = pos("semi2");
+      alinharBloco("blocoFinal", "grandeFinal", (s1.midY + s2.midY) / 2);
+
+      const cJ1 = pos("jogo1");
+      const cJ2 = pos("jogo2");
+      const cJ3 = pos("jogo3");
+      const cJ4 = pos("jogo4");
+      const cJ5 = pos("jogo5");
+      const cS1 = pos("semi1");
+      const cConf = pos("confronto");
+      const cS2 = pos("semi2");
+      const cFin = pos("grandeFinal");
+
+      svg.setAttribute("viewBox", `0 0 ${wRect.width} ${wRect.height}`);
+
+      const criaCaminho = (d) => `<path class="linha-ouro-animada" d="${d}" />`;
+
+      const midCol12 = (cJ1.right + cS1.left) / 2;
+      const midCol23 = (cConf.right + cS2.left) / 2;
+      const midCol34 = (cS2.right + cFin.left) / 2;
+
+      const defsOuro = `
+        <defs>
+          <linearGradient id="gradOuroLinha" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0" spreadMethod="repeat">
+            <stop offset="0%" stop-color="#854d0e" />
+            <stop offset="25%" stop-color="#eab308" />
+            <stop offset="50%" stop-color="#fef08a" />
+            <stop offset="75%" stop-color="#facc15" />
+            <stop offset="100%" stop-color="#854d0e" />
+            <animateTransform
+              attributeName="gradientTransform"
+              type="translate"
+              from="0 0"
+              to="360 0"
+              dur="2.8s"
+              repeatCount="indefinite" />
+          </linearGradient>
+        </defs>
+      `;
+
+      const caminhos = [
+        criaCaminho(`M ${cJ1.right} ${cJ1.midY} H ${midCol12} V ${cJ2.midY} H ${cJ2.right}`),
+        criaCaminho(`M ${midCol12} ${cS1.midY} H ${cS1.left}`),
+
+        criaCaminho(`M ${cJ3.right} ${cJ3.midY} H ${midCol12} V ${cJ4.midY} H ${cJ4.right}`),
+        criaCaminho(`M ${midCol12} ${cConf.midY} H ${cConf.left}`),
+
+        criaCaminho(`M ${cConf.right} ${cConf.midY} H ${midCol23} V ${cJ5.midY} H ${cJ5.right}`),
+        criaCaminho(`M ${midCol23} ${cS2.midY} H ${cS2.left}`),
+
+        criaCaminho(`M ${cS1.right} ${cS1.midY} H ${midCol34} V ${cS2.midY} H ${cS2.right}`),
+        criaCaminho(`M ${midCol34} ${cFin.midY} H ${cFin.left}`)
+      ];
+
+      svg.innerHTML = defsOuro + caminhos.join("");
+    }
+
+    window.addEventListener("load", atualizarChaveamento);
+    window.addEventListener("resize", atualizarChaveamento);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(atualizarChaveamento);
+    }
+    setTimeout(atualizarChaveamento, 120);
+  </script>
+</body>
+</html>

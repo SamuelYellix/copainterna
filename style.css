@@ -1,0 +1,1243 @@
+:root {
+  --preto-total: #000000;
+  --texto-branco: #ffffff;
+  --texto-sec: #9ca3af;
+
+  /* Cores das bordas e do brilho cromático de cada quadrante */
+  --cor-azul: #3b82f6;
+  --grad-azul: linear-gradient(90deg, #1d4ed8, #38bdf8, #93c5fd, #60a5fa, #1d4ed8);
+
+  --cor-cinza-reluzente: #cbd5e1;
+  --grad-cinza-reluzente: linear-gradient(90deg, #64748b, #e2e8f0, #ffffff, #cbd5e1, #64748b);
+
+  --cor-verde-reluzente: #4ade80;
+  --grad-verde-reluzente: linear-gradient(90deg, #16a34a, #4ade80, #dcfce7, #22c55e, #16a34a);
+
+  --cor-preto-completo: #09090b;
+  --grad-preto-completo: linear-gradient(90deg, #000000, #18181b, #27272a, #18181b, #000000);
+
+  --cor-branco: #f8fafc;
+  --grad-branco: linear-gradient(90deg, #cbd5e1, #ffffff, #f8fafc, #e2e8f0, #cbd5e1);
+
+  --cor-roxo: #a855f7;
+  --grad-roxo: linear-gradient(90deg, #6b21a8, #a855f7, #e9d5ff, #9333ea, #6b21a8);
+
+  --cor-ouro: #eab308;
+  --grad-ouro: linear-gradient(90deg, #a16207, #eab308, #fef08a, #facc15, #a16207);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: transparent;
+  color: var(--texto-branco);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Vídeo de fundo com bastante blur + película escura suave */
+.video-fundo {
+  position: fixed;
+  inset: -36px;
+  width: calc(100% + 72px);
+  height: calc(100% + 72px);
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+  filter: blur(16px) brightness(0.92) contrast(1.08);
+}
+
+.video-pelicula {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.68) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Sem background atrás de textos/fontes */
+.texto-branco-condensado,
+.sigla,
+.nome-equipe,
+.separador,
+.parenteses-info,
+.jogo-tag,
+.vs-vibrante,
+.titulo-quartas-chroma,
+.subtitulo-quartas-linha,
+.titulo-roxo-pulso,
+.titulo-final-holofote,
+.final-header-flex,
+.titulo-principal-chroma,
+.subtitulo-principal-linha,
+.creditos-texto-grande {
+  background-color: transparent;
+}
+
+/* Fonte condensada aplicada aos títulos, significados e pontuação branca */
+.texto-branco-condensado {
+  font-family: "Anton", "Arial Narrow", Impact, sans-serif;
+  color: var(--texto-branco);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+/* Equipes eliminadas: riscadas e cinza neutro */
+.eliminado-time {
+  opacity: 0.68;
+}
+
+.eliminado-texto {
+  font-family: "Anton", "Arial Narrow", Impact, sans-serif;
+  color: #9ca3af !important;
+  -webkit-text-fill-color: #9ca3af !important;
+  background-image: none !important;
+  text-decoration: line-through;
+  text-decoration-color: #9ca3af;
+  text-decoration-thickness: 2px;
+  filter: none !important;
+  animation: none !important;
+}
+
+/* Animação cromática estilo Discord (Impulsos Cromáticos) */
+@keyframes impulsoCromatico {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Animação da borda cromática em gradiente */
+@keyframes bordaCromaticaLoop {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Animação do gradiente vermelho vibrante para o VS */
+@keyframes vsVermelhoVibrante {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Animação de brilho do subtítulo */
+@keyframes brilhoSubtitulo {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.25), 0 0 12px color-mix(in srgb, var(--cor-card) 45%, transparent);
+    opacity: 0.9;
+  }
+  50% {
+    text-shadow: 0 0 9px rgba(255, 255, 255, 0.7), 0 0 18px color-mix(in srgb, var(--cor-card) 75%, transparent);
+    opacity: 1;
+  }
+}
+
+/* Pontinhos brancos saindo do subtítulo */
+@keyframes pontinhoSairEsq {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+    transform: translate(-4px, -4px) scale(1);
+  }
+  100% {
+    transform: translate(-11px, -13px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pontinhoSairDir {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+    transform: translate(4px, -5px) scale(1);
+  }
+  100% {
+    transform: translate(11px, -14px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pontinhoSairCima {
+  0% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+    transform: translate(2px, -5px) scale(0.95);
+  }
+  100% {
+    transform: translate(6px, -15px) scale(0.15);
+    opacity: 0;
+  }
+}
+
+/* Animações dos títulos de fase */
+@keyframes douradoBrilhoQuartas {
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 8px rgba(234, 179, 8, 0.45))
+      drop-shadow(0 0 16px rgba(250, 204, 21, 0.22));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 14px rgba(254, 240, 138, 0.85))
+      drop-shadow(0 0 26px rgba(234, 179, 8, 0.55));
+  }
+}
+
+@keyframes linhaSubtituloChroma {
+  0% {
+    background-position: 0% 50%;
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    background-position: 200% 50%;
+    opacity: 0.72;
+  }
+}
+
+@keyframes pulsoRoxoFase {
+  0%, 100% {
+    transform: scale(1);
+    filter:
+      drop-shadow(0 0 6px rgba(168, 85, 247, 0.45))
+      drop-shadow(0 0 14px rgba(126, 34, 206, 0.25));
+  }
+  50% {
+    transform: scale(1.045);
+    filter:
+      drop-shadow(0 0 12px rgba(216, 180, 254, 0.85))
+      drop-shadow(0 0 22px rgba(147, 51, 234, 0.55));
+  }
+}
+
+@keyframes holofoteDouradoFinal {
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 12px rgba(250, 204, 21, 0.7))
+      drop-shadow(0 0 24px rgba(234, 179, 8, 0.42));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 20px rgba(254, 249, 195, 0.98))
+      drop-shadow(0 0 36px rgba(245, 158, 11, 0.8));
+  }
+}
+
+.cromatico {
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: impulsoCromatico 3.2s linear infinite;
+}
+
+/* @CIE: Cinza cromático */
+.estilo-cie {
+  background-image: linear-gradient(90deg, #6b7280, #d1d5db, #9ca3af, #e5e7eb, #6b7280);
+}
+
+/* @BFE: Vermelho Carmesim cromático */
+.estilo-bfe {
+  background-image: linear-gradient(90deg, #991b1b, #dc143c, #ff4d6d, #dc143c, #991b1b);
+}
+
+/* @REC-MEC: Vermelho um pouco escuro cromático */
+.estilo-rec {
+  background-image: linear-gradient(90deg, #7f1d1d, #b91c1c, #ef4444, #b91c1c, #7f1d1d);
+}
+
+/* @BPE: Azul um pouco escuro cromático */
+.estilo-bpe {
+  background-image: linear-gradient(90deg, #1d4ed8, #2563eb, #60a5fa, #2563eb, #1d4ed8);
+}
+
+/* @CYBER: Azul bem escuro cromático */
+.estilo-cyber {
+  background-image: linear-gradient(90deg, #172554, #1e3a8a, #3b82f6, #1e3a8a, #172554);
+  filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.25));
+}
+
+/* @CIGS: Verde um pouco escuro cromático */
+.estilo-cigs {
+  background-image: linear-gradient(90deg, #14532d, #15803d, #4ade80, #15803d, #14532d);
+}
+
+/* @BAC: Completamente preto porém visível com brilho cromático escuro */
+.estilo-bac {
+  background-image: linear-gradient(90deg, #000000 0%, #050507 35%, #27272a 50%, #050507 65%, #000000 100%);
+  filter: drop-shadow(0 0 1.4px rgba(255, 255, 255, 0.55));
+}
+
+/* @BIP: Vermelho escasso indo para o cinza cromático */
+.estilo-bip {
+  background-image: linear-gradient(90deg, #78716c, #9e6b6b, #b88b8b, #8c7b7b, #78716c);
+}
+
+/* @CM: Branco vívido com um pouco de cinza cromático */
+.estilo-cm {
+  background-image: linear-gradient(90deg, #ffffff 0%, #f8fafc 28%, #cbd5e1 50%, #f8fafc 72%, #ffffff 100%);
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.42));
+}
+
+/* @BI-CAAT: Verde bem escuro cromático */
+.estilo-bi-caat {
+  background-image: linear-gradient(90deg, #052e16, #14532d, #22c55e, #14532d, #052e16);
+  filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.22));
+}
+
+/* Luz sutil seguindo o cursor APENAS no background (z-index: 0) */
+.cursor-luz {
+  position: fixed;
+  top: -175px;
+  left: -175px;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.025) 45%,
+    rgba(0, 0, 0, 0) 72%
+  );
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+.container {
+  width: 96%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Cabeçalho */
+.topo {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(0, 0, 0, 0.78);
+  padding: 14px 0 18px;
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* Luz branca seguindo o cursor no cabeçalho */
+.topo-luz-cursor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 320px;
+  height: 170px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  transition: opacity 0.18s ease;
+}
+
+.topo-conteudo-coluna {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Faixa de brasões lado a lado centralizada no meio do cabeçalho */
+.barra-brasoes-centro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 2px 12px;
+}
+
+.brasao-barra {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  cursor: pointer;
+  transform: scale(1);
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.85));
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.24s ease;
+}
+
+.brasao-barra:hover {
+  transform: scale(1.42) translateY(-2px);
+  filter:
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.75))
+    drop-shadow(0 0 18px rgba(250, 204, 21, 0.45));
+}
+
+/* Bloco centralizado abaixo dos brasões ocupando toda a área central */
+.destaque-cabecalho-centro {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 2px 12px;
+}
+
+.brasao-principal-destaque {
+  width: 52px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter:
+    drop-shadow(0 0 10px rgba(250, 204, 21, 0.48))
+    drop-shadow(0 0 16px rgba(255, 255, 255, 0.22));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.brasao-principal-destaque:hover {
+  transform: scale(1.08);
+  filter:
+    drop-shadow(0 0 14px rgba(254, 240, 138, 0.8))
+    drop-shadow(0 0 22px rgba(250, 204, 21, 0.55));
+}
+
+.textos-cabecalho-centro {
+  flex: 1;
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Título principal amplo: mesma fonte condensada, branco com gradiente cromático amarelo dourado */
+.titulo-principal-chroma {
+  width: 100%;
+  font-family: "Anton", "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(2.15rem, 3.8vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 2px;
+  background-image: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #fef08a 22%,
+    #facc15 48%,
+    #ffffff 74%,
+    #eab308 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 10px rgba(250, 204, 21, 0.45))
+    drop-shadow(0 0 18px rgba(255, 255, 255, 0.2));
+  animation: impulsoCromatico 3s linear infinite;
+}
+
+/* Subtítulo principal amplo com linha atravessando */
+.subtitulo-atravessado-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.subtitulo-atravessado-wrap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(250, 204, 21, 0.55) 18%,
+    rgba(255, 255, 255, 0.82) 50%,
+    rgba(250, 204, 21, 0.55) 82%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.35);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.subtitulo-principal-linha {
+  position: relative;
+  z-index: 1;
+  padding: 0 16px;
+  font-size: clamp(0.78rem, 1.05vw, 0.92rem);
+  color: var(--texto-sec);
+  letter-spacing: 2.2px;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.95);
+}
+
+.selo {
+  color: var(--texto-sec);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.selo-flutuante {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Barra minimizada de créditos acima do quadrante da Grande Final */
+.creditos-minimizado-box {
+  width: 100%;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.creditos-gatilho {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  background-color: rgba(0, 0, 0, 0.88);
+  border: 1px solid rgba(234, 179, 8, 0.45);
+  border-radius: 8px;
+  color: #fef08a;
+  font-family: "Rajdhani", Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(234, 179, 8, 0.14);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.creditos-gatilho:hover {
+  border-color: rgba(250, 204, 21, 0.85);
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.28);
+  transform: translateY(-1px);
+}
+
+.creditos-ponto {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #facc15;
+  box-shadow: 0 0 8px #facc15;
+  flex-shrink: 0;
+}
+
+.creditos-titulo-barra {
+  flex: 1;
+  text-align: center;
+}
+
+.creditos-icone-seta {
+  font-size: 0.85rem;
+  color: #facc15;
+  flex-shrink: 0;
+}
+
+.creditos-painel {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.creditos-quadrante {
+  width: 100%;
+  padding: 14px 12px;
+  background-color: rgba(0, 0, 0, 0.92);
+  border: 2.5px solid rgba(234, 179, 8, 0.75);
+  border-radius: 9px;
+  text-align: center;
+  box-shadow:
+    0 0 22px rgba(234, 179, 8, 0.24),
+    0 10px 22px rgba(0, 0, 0, 0.9);
+}
+
+.creditos-texto-grande {
+  font-family: "Anton", "Arial Narrow", Impact, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.9px;
+  background-image: linear-gradient(90deg, #ffffff 0%, #fef08a 35%, #facc15 65%, #ffffff 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.45));
+  animation: impulsoCromatico 2.8s linear infinite;
+}
+
+/* Área do Chaveamento */
+main {
+  flex: 1;
+  padding: 24px 0 34px;
+  position: relative;
+  z-index: 2;
+}
+
+.bracket-wrapper {
+  position: relative;
+}
+
+/* Linhas douradas com animação cromática em loop */
+.linhas-chaveamento {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.linha-ouro-animada {
+  fill: none;
+  stroke: url(#gradOuroLinha);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px rgba(234, 179, 8, 0.45));
+}
+
+/* Proporção compacta no container de 1400px com Quartas e Grande Final destacadas */
+.bracket {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 390px 245px 240px 330px;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: start;
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+}
+
+.col-quartas {
+  gap: 14px;
+}
+
+.titulo-fase {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.titulo-fase h2 {
+  font-family: "Anton", "Arial Narrow", Impact, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+}
+
+.titulo-fase span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--texto-sec);
+  letter-spacing: 0.9px;
+  margin-top: 3px;
+}
+
+/* QUARTAS DE FINAL: maior, chroma dourado brilhante + subtítulo com linha da mesma cor */
+.titulo-quartas-chroma {
+  font-size: 1.52rem !important;
+  letter-spacing: 1px !important;
+  background-image: linear-gradient(90deg, #b45309, #facc15, #fef9c3, #eab308, #b45309);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation:
+    impulsoCromatico 3.4s linear infinite,
+    douradoBrilhoQuartas 2.6s ease-in-out infinite;
+}
+
+.subtitulo-quartas-linha {
+  position: relative;
+  display: inline-block !important;
+  font-family: "Chakra Petch", "Rajdhani", Arial, sans-serif;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  background-image: linear-gradient(90deg, #ca8a04, #fde047, #fef9c3, #eab308, #ca8a04);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: impulsoCromatico 3.8s linear infinite;
+}
+
+.subtitulo-quartas-linha::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ca8a04, #fde047, #fef9c3, #eab308, #ca8a04);
+  background-size: 200% auto;
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.55);
+  animation: linhaSubtituloChroma 3s linear infinite;
+}
+
+/* SEMIFINAIS E CONFRONTO: roxo cromático, um pouco maiores e pulsando */
+.titulo-roxo-pulso {
+  display: inline-block;
+  font-size: 1.22rem !important;
+  letter-spacing: 0.9px !important;
+  background-image: linear-gradient(90deg, #6b21a8, #a855f7, #e9d5ff, #9333ea, #6b21a8);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation:
+    impulsoCromatico 3s linear infinite,
+    pulsoRoxoFase 2.2s ease-in-out infinite;
+}
+
+/* GRANDE FINAL: destaque dourado com brilhos e troféu chroma ao lado */
+.titulo-final-destaque {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.final-header-flex {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 2px 4px;
+}
+
+.titulo-final-holofote {
+  position: relative;
+  font-size: 1.95rem !important;
+  letter-spacing: 1.3px !important;
+  background-image: linear-gradient(90deg, #b45309, #facc15, #ffffff, #fef08a, #eab308, #b45309);
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation:
+    impulsoCromatico 2.4s linear infinite,
+    holofoteDouradoFinal 2s ease-in-out infinite;
+}
+
+.trofeu-final-chroma {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  animation: holofoteDouradoFinal 2s ease-in-out infinite;
+}
+
+/* Quadrantes modulares: borda animada suave em repouso + intensa no hover */
+.card-jogo {
+  --cor-card: var(--cor-azul);
+  --grad-card: var(--grad-azul);
+  --mx: 50%;
+  --my: 40%;
+  position: relative;
+  background-color: rgba(0, 0, 0, 0.86);
+  border-style: solid;
+  border-width: 3px;
+  border-color: transparent;
+  border-radius: 10px;
+  overflow: visible;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.85);
+  transition: transform 0.22s ease, box-shadow 0.28s ease;
+}
+
+/* Aumento equilibrado dos cards das Quartas de Final */
+.col-quartas .card-jogo .card-topo {
+  padding: 7px 11px;
+}
+
+.col-quartas .card-jogo .jogo-tag {
+  font-size: 0.78rem;
+}
+
+.col-quartas .card-jogo .card-corpo {
+  padding: 9px 10px;
+  gap: 5px;
+}
+
+.col-quartas .card-jogo .slot-time {
+  padding: 7px 9px;
+}
+
+.col-quartas .card-jogo .sigla {
+  font-size: 0.82rem;
+}
+
+.col-quartas .card-jogo .nome-equipe {
+  font-size: 0.92rem;
+}
+
+.col-quartas .card-jogo .brasao-sigla {
+  width: 20px;
+  height: 20px;
+}
+
+/* Borda em gradiente cromático animada continuamente (suave em repouso) */
+.card-jogo::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 11px;
+  padding: 3px;
+  background: var(--grad-card);
+  background-size: 220% 220%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.42;
+  pointer-events: none;
+  animation: bordaCromaticaLoop 4.5s linear infinite;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+  z-index: 4;
+}
+
+/* Luz interna no fundo do quadrante (z-index: 1, atrás das fontes que estão em z-index: 3) */
+.card-jogo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: radial-gradient(
+    185px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--cor-card) 22%, rgba(255, 255, 255, 0.06)) 0%,
+    color-mix(in srgb, var(--cor-card) 7%, transparent) 55%,
+    transparent 80%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+  z-index: 1;
+}
+
+.card-jogo.luz-ativa::before {
+  opacity: 1;
+}
+
+/* Hover: reforça fortemente a borda cromática e seu brilho */
+.card-jogo:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 28px color-mix(in srgb, var(--cor-card) 55%, transparent),
+    0 0 12px color-mix(in srgb, var(--cor-card) 40%, transparent),
+    0 12px 26px rgba(0, 0, 0, 0.95);
+}
+
+.card-jogo:hover::after {
+  opacity: 1;
+  animation-duration: 1.9s;
+  filter: brightness(1.25) drop-shadow(0 0 6px color-mix(in srgb, var(--cor-card) 80%, transparent));
+}
+
+/* Conteúdo e fontes sempre acima da luz (z-index: 3) */
+.card-topo,
+.card-corpo {
+  position: relative;
+  z-index: 3;
+}
+
+/* Barra superior interna do quadrante */
+.card-topo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px 8px 0 0;
+  overflow: visible;
+}
+
+.ponto-cor {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--cor-card);
+  box-shadow: 0 0 7px var(--cor-card);
+  flex-shrink: 0;
+}
+
+/* Subtítulo personalizado com brilho e pontinhos brancos saindo */
+.jogo-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: "Rajdhani", Arial, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  animation: brilhoSubtitulo 2.4s ease-in-out infinite;
+}
+
+.jogo-tag::before,
+.jogo-tag::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow:
+    0 0 5px #ffffff,
+    14px -2px 0 0 rgba(255, 255, 255, 0.85),
+    -10px -4px 0 0 rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
+
+.jogo-tag::before {
+  left: -4px;
+  top: 1px;
+  animation: pontinhoSairEsq 2.1s ease-out infinite;
+}
+
+.jogo-tag::after {
+  right: -4px;
+  top: 0px;
+  animation: pontinhoSairDir 2.4s ease-out infinite 0.5s;
+}
+
+.card-topo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 0 4px #ffffff;
+  pointer-events: none;
+  animation: pontinhoSairCima 1.9s ease-out infinite 0.8s;
+}
+
+/* Corpo interno do quadrante com dois slots separados */
+.card-corpo {
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 0 0 8px 8px;
+}
+
+.slot-time {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+/* Divisor fino com VS vermelho vibrante sem fundo preto atrás */
+.divisor-vs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+}
+
+.divisor-vs::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 30, 66, 0.35), transparent);
+}
+
+.vs-vibrante {
+  position: relative;
+  z-index: 1;
+  padding: 0 8px;
+  font-family: "Chakra Petch", "Anton", sans-serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background-image: linear-gradient(90deg, #ff002b, #ff3b5c, #ff859b, #ff1e42, #ff002b);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 6px rgba(255, 24, 58, 0.65));
+  animation: vsVermelhoVibrante 1.8s linear infinite;
+}
+
+/* Cores e gradientes cromáticos por quadrante */
+.borda-azul {
+  --cor-card: var(--cor-azul);
+  --grad-card: var(--grad-azul);
+}
+
+.borda-cinza-reluzente {
+  --cor-card: var(--cor-cinza-reluzente);
+  --grad-card: var(--grad-cinza-reluzente);
+}
+
+.borda-verde-reluzente {
+  --cor-card: var(--cor-verde-reluzente);
+  --grad-card: var(--grad-verde-reluzente);
+}
+
+.borda-preto-completo {
+  --cor-card: var(--cor-preto-completo);
+  --grad-card: var(--grad-preto-completo);
+  background-color: #000000;
+}
+
+.borda-branco {
+  --cor-card: var(--cor-branco);
+  --grad-card: var(--grad-branco);
+}
+
+.borda-roxo {
+  --cor-card: var(--cor-roxo);
+  --grad-card: var(--grad-roxo);
+}
+
+.borda-ouro {
+  --cor-card: var(--cor-ouro);
+  --grad-card: var(--grad-ouro);
+  border-width: 4px;
+}
+
+.borda-ouro::after {
+  inset: -4px;
+  padding: 4px;
+}
+
+/* Grande Final destacada sem estourar o tamanho geral do site */
+.card-final-gigante {
+  width: 100%;
+  min-height: 255px;
+  box-shadow:
+    0 0 30px rgba(234, 179, 8, 0.22),
+    0 12px 28px rgba(0, 0, 0, 0.92);
+}
+
+.card-final-gigante .card-topo {
+  padding: 9px 14px;
+}
+
+.card-final-gigante .ponto-cor {
+  width: 7px;
+  height: 7px;
+}
+
+.card-final-gigante .jogo-tag {
+  font-size: 0.88rem;
+  letter-spacing: 2.1px;
+}
+
+.card-final-gigante .card-corpo {
+  padding: 15px 14px;
+  gap: 8px;
+  min-height: 205px;
+  justify-content: center;
+}
+
+.card-final-gigante .slot-time {
+  padding: 16px 12px;
+  border-radius: 8px;
+}
+
+.card-final-gigante .nome-equipe {
+  font-size: 1.32rem;
+  letter-spacing: 0.8px;
+}
+
+.card-final-gigante .divisor-vs {
+  height: 22px;
+}
+
+.card-final-gigante .vs-vibrante {
+  font-size: 1.02rem;
+  letter-spacing: 2.6px;
+}
+
+/* Formato horizontal: @SIGLA + brasão | Significado na mesma linha */
+.time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  line-height: 1.2;
+}
+
+/* Sigla + brasão colados ao lado */
+.bloco-sigla {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.brasao-sigla {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.8));
+}
+
+.brasao-sigla.brasao-mini {
+  width: 14px;
+  height: 14px;
+}
+
+.sigla {
+  font-size: 0.78rem;
+  font-weight: bold;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.separador {
+  font-size: 0.78rem;
+  font-weight: bold;
+  color: var(--texto-sec);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nome-equipe {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* Parênteses centralizados abaixo do texto com fonte branca */
+.parenteses-info {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  line-height: 1.15;
+  margin-top: 3px;
+}
+
+.parenteses-info .sigla {
+  font-size: 0.74rem;
+}
+
+/* Rodapé */
+.rodape {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(0, 0, 0, 0.78);
+  padding: 14px 0;
+  text-align: center;
+  font-size: 0.74rem;
+  letter-spacing: 0.8px;
+  color: var(--texto-sec);
+  position: relative;
+  z-index: 2;
+}
+
+/* Responsivo para telas menores */
+@media (max-width: 1220px) {
+  .linhas-chaveamento {
+    display: none;
+  }
+
+  .bracket {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .nome-equipe {
+    white-space: normal;
+  }
+
+  .selo-flutuante {
+    position: static;
+    transform: none;
+  }
+
+  .destaque-cabecalho-centro {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
